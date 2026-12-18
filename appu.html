@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appu | Adhikkad Brothers</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="brothers.css">
+<style>
+  body { --blue:#ab2031; --ink:#20172c; --paper:#fff7e3 }
+  .premiere {
+    background:radial-gradient(ellipse at 75% 65%,#d9381e 0,#882035 35%,#45132d 60%,#21152c 100%);
+    color:white; position:relative; overflow:hidden; isolation:isolate;
+  }
+  .premiere::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(#ffc35944 1.5px,transparent 1.6px) 0 0 / 10px 10px;
+    mask-image:linear-gradient(65deg,#0008,transparent 43%,black 100%);
+  }
+  .hero { display:grid; grid-template-columns: 49% 51%; align-items:center; padding: 56px 0 62px }
+  .tag { display:flex; align-items:center; gap:12px; text-transform:uppercase; font:700 clamp(13px,1.35vw,19px) var(--display); color:#ffdf88; letter-spacing:.12em }
+  .tag::before,.tag::after { content:""; border-block:2px solid #ffc358; height:3px; width:32px; transform:skewX(-28deg) }
+  h1 { width:92%; margin:17px 0 27px }
+  h1 svg { width:100%; transform:rotate(-3deg); filter:drop-shadow(0 6px #280d24) }
+  .lead { text-wrap:balance; max-width:495px; font-size:clamp(18px,1.6vw,23px); color:#fff6da }
+  .lead strong { color:#ffda57 }
+  .actions { gap:18px; margin-top:30px }
+  .actions .button { background:var(--yellow); color:var(--ink); font-size:18px }
+  .actions .cheer { background:var(--paper) }
+  .premiere :focus-visible { outline-color:white }
+  .stage { position:relative; width:103%; isolation:isolate }
+  .stage img { display:block; width:95%; margin:auto; filter:drop-shadow(0 9px 0 #49132c66) }
+  .stage::before {
+    content:""; position:absolute; width:76%; aspect-ratio:1; left:12%; top:0%; border-radius:50%; z-index:-1;
+    background:linear-gradient(#ffe773, #ff742f 75%); border:4px solid #ffbd56; box-shadow:0 0 0 10px #ffb33844;
+  }
+  .stage .burst { pointer-events:none; position:absolute; top:-63%; left:-43%; width:183%; z-index:-2; mask-image:radial-gradient(ellipse,black 10%,transparent 66%) }
+  .sparkles { position:absolute; inset:0; width:100% }
+  .stage .shout {
+    position:absolute; left:50%; bottom:-2%; transform:translateX(-50%) rotate(-5deg);
+    background:var(--ink); color:var(--yellow); padding:4px 24px; font:700 clamp(20px,2.4vw,36px) var(--display);
+    border:3px solid var(--yellow); border-radius:12px; white-space:nowrap;
+  }
+  .celebrate img { animation:pop .45s ease 2 }
+  @keyframes pop { 50% { transform:translateY(-12px) rotate(3deg) } }
+  .confetti { position:absolute; top:-3%; width:10px; height:17px; animation:fall 1.65s ease-in both; pointer-events:none }
+  @keyframes fall { to { transform:translateY(95vh) rotate(520deg) } }
+  .film { background:#211529; height:35px; display:flex; align-items:center }
+  .film::before { content:""; height:13px; width:100%; background:repeating-linear-gradient(90deg,#fff1c6 0 17px,transparent 17px 33px) }
+  #favourites { padding:66px 0 55px; text-align:center }
+  h2 { font-size:clamp(34px,4.2vw,56px) }
+  h2 span { color:var(--blue) }
+  .tickets { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin:40px auto 0 }
+  .ticket { background:#fffefa; border:var(--border); box-shadow:0 5px var(--ink); border-radius:18px; overflow:hidden }
+  .ticket .icon { display:grid; place-items:center; background:var(--tint); height:130px; border-bottom:2px dashed var(--ink); position:relative }
+  .icon::before,.icon::after { content:""; position:absolute; width:16px; height:16px; bottom:-11px; border:2px solid; border-radius:50%; background:var(--paper) }
+  .icon::before { left:-11px }
+  .icon::after { right:-11px }
+  .icon svg { width:115px; height:108px; fill:none; stroke:var(--ink); stroke-width:4 }
+  .ticket small { display:block; margin:20px 0 5px; color:#875559; text-transform:uppercase; font-size:13px; letter-spacing:.12em }
+  h3 { font-size:clamp(19px,1.75vw,25px); padding:0 5px 22px; line-height:1.13 }
+  dialog { color:var(--ink); border:3px solid; border-radius:24px; padding:28px; background:var(--paper); width:min(92%,490px); max-height:90svh; box-shadow:0 7px var(--ink) }
+  dialog::backdrop { background:#1a0f26cc }
+  body:has(dialog[open]) { overflow:hidden }
+  dialog .row { margin-bottom:24px }
+  .close { border:2px solid; background:white; border-radius:50%; width:36px; height:36px; font-size:26px; line-height:1 }
+  #progress { color:var(--blue); font:600 18px var(--display) }
+  #question { font-size:clamp(24px,4vw,32px); margin-bottom:22px; line-height:1.15 }
+  .answers { display:grid; gap:12px }
+  .answers button { padding:10px; border:2px solid; border-radius:14px; background:white }
+  .answers button:enabled:hover { background:#ffde79 }
+  .answers button:disabled { cursor:auto; opacity:1 }
+  .answers .correct { background:#b3f2c6 }
+  .answers .wrong { background:#ffb4aa }
+  .result { margin-top:18px; font-size:17px }
+  .next { margin-top:18px; width:100%; min-height:48px }
+  .notes { display:inline-block; margin-top:20px; color:#7c4250; text-decoration:underline; font-size:14px }
+  [hidden] { display:none !important }
+  @media(max-width:1080px) {
+    .actions .button { padding-inline:15px; font-size:16px; min-height:50px; gap:6px }
+    .actions { gap:12px }
+    .tickets { grid-template-columns:repeat(6,1fr); gap:24px }
+    .ticket { grid-column:span 2 }
+    .ticket:nth-child(4) { grid-column:2 / 4 }
+  }
+  @media(max-width:820px) {
+    .hero { display:flex; flex-direction:column; text-align:center; padding-block:46px }
+    .tag,.actions { justify-content:center }
+    h1 { max-width:390px; margin-inline:auto }
+    .stage { width:min(100%,430px); margin:48px auto 0 }
+    .premiere { background:radial-gradient(ellipse at 60% 72%,#ce3521,#73182f 49%,#21152c 100%) }
+    .stage .burst { width:145%; top:-39%; left:-22% }
+  }
+  @media(max-width:610px) {
+    .tickets { grid-template-columns:repeat(2,1fr); gap:18px 14px; margin-top:28px }
+    .ticket,.ticket:nth-child(4) { grid-column:auto }
+    .ticket:first-child { grid-column:span 2 }
+    .ticket .icon { height:106px }
+    .icon svg { width:94px }
+    .ticket small { margin-top:14px }
+    h3 { padding-bottom:15px }
+    #favourites { padding:42px 0 27px }
+    .actions .button { padding-inline:12px; font-size:15px }
+    .actions .button svg { width:18px }
+    .tag { gap:8px }
+    .tag::before,.tag::after { width:17px }
+    dialog { padding:20px }
+  }
+  @media(max-width:370px) {
+    .actions .button { font-size:14px; padding-inline:10px }
+    .actions svg { display:none }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 90 62" aria-hidden="true" stroke="#132344" stroke-width="4">
+        <g transform="translate(58 32) rotate(13)">
+          <circle r="25" fill="#7ec6ff"/>
+          <path d="M-8 -5v5M7 -5v5M-7 6Q0 15 8 6" fill="none"/>
+        </g>
+        <g transform="translate(30 29) rotate(-15)">
+          <path d="M-5 -23Q0 -32 5 -23L11 -13 24 -11Q32 -10 26 -3L17 7 19 20Q20 27 12 23L0 17-12 23Q-20 27 -19 20L-17 7-26 -3Q-32 -10 -24 -11L-11 -13Z" fill="#ffcf32"/>
+          <path d="M-7 -5v4M7 -5v4M-5 5Q0 12 6 5" fill="none"/>
+        </g>
+      </svg>
+      <div>Adhikkad <span>Brothers</span></div>
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="amarnath.html">Amarnath</a>
+      <a href="appu.html" aria-current="page">Appu</a>
+    </nav>
+    <button class="button surprise" id="play" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="white" stroke="currentColor" stroke-width="2">
+        <path d="M2 5H22V9A3 3 0 0 0 22 15V19H2V15A3 3 0 0 0 2 9Z"/>
+        <path d="M15 6V8M15 11V13M15 16V18"/>
+      </svg>
+      Vijay quiz
+    </button>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="3"/></svg>
+    </button>
+  </div>
+</header>
+<script src="menu.js" defer></script>
+<main>
+  <section class="premiere" aria-labelledby="title">
+    <div class="wrap hero">
+      <div>
+        <div class="tag">Thalapathy Vijay fan club</div>
+        <h1 id="title" aria-label="Appu">
+          <svg viewBox="0 0 508 166" aria-hidden="true">
+            <defs>
+              <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffffc4"/><stop offset=".47" stop-color="#ffdb54"/><stop offset=".49" stop-color="#ffb22e"/><stop offset="1" stop-color="#ffec6c"/>
+              </linearGradient>
+              <path id="P" fill-rule="evenodd" d="M0 0H86L106 19V85L86 105H41V140H0ZM41 32V72H66V32Z"/>
+              <g id="letters" transform="translate(25 7) skewX(-8)" stroke-linejoin="bevel">
+                <path fill-rule="evenodd" d="M0 140 27 0H93L120 140H77L74 117H45L42 140ZM49 86H70L60 26Z"/>
+                <use href="#P" x="129"/><use href="#P" x="246"/>
+                <path d="M363 0H405V105H432V0H474V120L454 140H383L363 120Z"/>
+              </g>
+            </defs>
+            <use href="#letters" y="10" fill="#b12719" stroke="#250e22" stroke-width="10"/>
+            <use href="#letters" y="6" fill="#da3e19" stroke="#da3e19" stroke-width="5"/>
+            <use href="#letters" fill="url(#gold)" stroke="#ffef99" stroke-width="3"/>
+          </svg>
+        </h1>
+        <p class="lead">First day, first show. When <strong>Vijay</strong> walks on screen, Appu’s whistle is louder than the whole theatre.</p>
+        <div class="actions">
+          <a class="button" href="#favourites">His favourites<svg style="transform:rotate(90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a>
+          <button class="button cheer">Cheer for Vijay</button>
+        </div>
+      </div>
+      <div class="stage">
+        <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true">
+        <path fill="white" opacity=".21" d="M0 0L160.0 0.0L156.5 33.4ZM0 0L144.2 69.4L126.5 97.9ZM0 0L99.8 125.1L71.5 143.1ZM0 0L35.6 156.0L2.3 160.0ZM0 0L-35.6 156.0L-67.3 145.1ZM0 0L-99.8 125.1L-123.6 101.5ZM0 0L-144.2 69.4L-155.5 37.8ZM0 0L-160.0 0.0L-156.5 -33.4ZM0 0L-144.2 -69.4L-126.5 -97.9ZM0 0L-99.8 -125.1L-71.5 -143.1ZM0 0L-35.6 -156.0L-2.3 -160.0ZM0 0L35.6 -156.0L67.3 -145.1ZM0 0L99.8 -125.1L123.6 -101.5ZM0 0L144.2 -69.4L155.5 -37.8Z"/>
+      </svg>
+        <img src="appu.svg" alt="Appu in movie-star shades with a clapperboard">
+        <svg class="sparkles" viewBox="0 0 680 550" aria-hidden="true">
+          <path d="M67 109 82 145 120 149 91 174 99 211 67 192 33 211 43 174 13 149 52 145Z" fill="#ffe369" stroke="#2b1029" stroke-width="6"/>
+          <path d="M579 52Q586 108 626 110Q586 119 579 170Q573 119 529 110Q573 106 579 52M627 182Q630 211 653 215Q628 219 627 245Q621 218 600 215Q624 208 627 182" fill="#fff8cc"/>
+          <path d="M76 241 41 235M90 275 47 284M593 257 627 245M590 224 610 201" stroke="#fff5cc" stroke-width="9"/>
+        </svg>
+        <div class="shout" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </section>
+  <div class="film" aria-hidden="true"></div>
+  <section id="favourites" class="wrap">
+    <h2>Appu’s <span>favourites</span></h2>
+    <div class="tickets">
+      <article class="ticket" style="--tint:#ffcd60">
+        <div class="icon">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <g transform="rotate(-10 60 55)">
+              <path d="M14 45H106V92Q106 99 99 99H21Q14 99 14 92Z" fill="#423d58"/>
+              <path d="M14 45V29H106V45ZM14 30 10 15 99 3 102 18Z" fill="white"/>
+              <path d="M22 31 33 44M48 31 59 44M74 31 85 44M24 25 33 14M53 20 60 10M80 17 87 7" stroke-width="9" stroke-linecap="butt"/>
+              <path d="M60 52 66 65 81 67 70 77 73 91 60 84 47 91 50 77 39 67 54 65Z" fill="#ffdc61" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <small>Actor</small><h3>Thalapathy Vijay</h3>
+      </article>
+      <article class="ticket" style="--tint:#aad9ff">
+        <div class="icon">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <g transform="translate(41 51) rotate(-13)">
+              <path d="M-12 -36 -30 -28 -42 -7 -25 2 -21 -5 -21 33H21V-5L25 2 42 -7 30 -28 12 -36Q0 -23 -12 -36Z" fill="#e73440"/>
+              <path d="M-9 -13H10L-3 17" stroke-width="7" stroke="white"/>
+            </g>
+            <g transform="translate(78 63) rotate(12)">
+              <path d="M-12 -36 -30 -28 -42 -7 -25 2 -21 -5 -21 33H21V-5L25 2 42 -7 30 -28 12 -36Q0 -23 -12 -36Z" fill="#3056bf"/>
+              <text x="0" y="17" text-anchor="middle" stroke="none" fill="white" style="font:700 36px Fredoka">10</text>
+            </g>
+          </svg>
+        </div>
+        <small>Players</small><h3>Cristiano Ronaldo<br>&amp; Kylian Mbappé</h3>
+      </article>
+      <article class="ticket" style="--tint:#d9c4ff">
+        <div class="icon">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <circle cx="60" cy="65" r="38" fill="white"/>
+            <path d="M32 43 81 92" stroke="#5254b2" stroke-width="12" stroke-linecap="butt"/>
+            <circle cx="60" cy="65" r="34" stroke="#f7ba41" stroke-width="5"/>
+            <path d="M40 75V52L60 69 80 52V75" stroke="#18284e" stroke-width="6"/>
+            <path d="M35 31 27 9 45 17 60 5 75 17 94 9 85 31Z" fill="#ffca3f"/>
+            <path d="M38 25H82" stroke="#d63b46"/>
+          </svg>
+        </div>
+        <small>Club</small><h3>Real Madrid</h3>
+      </article>
+      <article class="ticket" style="--tint:#b0e6be">
+        <div class="icon">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <ellipse cx="60" cy="66" rx="54" ry="30" fill="white"/>
+            <path d="M15 62Q20 40 39 42Q49 23 68 39Q93 31 105 58Q110 81 60 84Q15 82 15 62Z" fill="#ffdc67"/>
+            <path d="M30 61 34 58M47 74 52 75M70 65 77 63M87 69 92 66M28 71 31 72" stroke="#e18a30"/>
+            <path d="M43 38Q39 26 33 31Q24 24 20 33Q17 43 27 43L40 50Z" fill="white"/>
+            <path d="M40 47Q40 33 57 31C90 25 99 56 74 60Q56 67 40 47Z" fill="#df6631"/>
+            <path d="M63 39Q71 38 76 44" stroke="#ffb540"/>
+            <path d="M18 81Q16 64 35 66Q36 82 18 81Z" fill="#58bd68"/>
+          </svg>
+        </div>
+        <small>Food</small><h3>Mandhi</h3>
+      </article>
+      <article class="ticket" style="--tint:#ffb7ab">
+        <div class="icon">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <g transform="rotate(13 60 55)">
+              <rect x="34" y="9" width="55" height="91" rx="8" fill="#b6acfa"/>
+              <path d="M43 83 79 51M56 84 79 64" stroke="#e0d8ff" stroke-width="7"/>
+              <g fill="#514875" stroke-width="3">
+                <circle cx="47" cy="23" r="7"/><circle cx="47" cy="41" r="7"/><circle cx="47" cy="59" r="7"/>
+                <circle cx="64" cy="25" r="4"/><circle cx="64" cy="42" r="4"/>
+              </g>
+              <circle cx="64" cy="34" r="2.6" fill="white" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <small>Gadget</small><h3>Samsung Galaxy<br>S26 Ultra</h3>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap row">
+    <a href="index.html"><svg style="transform:rotate(180deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg>All cousins</a>
+    <a href="amarnath.html">Meet Amarnath<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a>
+  </div>
+</footer>
+<dialog aria-labelledby="question">
+  <div class="row">
+    <div id="progress"></div>
+    <button class="close" aria-label="Close quiz">×</button>
+  </div>
+  <h2 id="question" tabindex="-1"></h2>
+  <div class="answers"></div>
+  <p class="result" role="status"></p>
+  <button class="button next" hidden></button>
+  <a class="notes" href="https://www.indiatoday.in/movies/regional-cinema/story/vijay-thalapathy-films-kadhalukku-mariyadhai-ghilli-thuppakki-kaththi-bigil-2908389-2026-05-08" target="_blank" rel="noopener noreferrer">Film notes from India Today ↗</a>
+</dialog>
+<script>
+  const stage = document.querySelector('.stage');
+  const shout = document.querySelector('.shout');
+  let reset;
+  document.querySelector('.cheer').addEventListener('click', () => {
+    clearTimeout(reset);
+    stage.classList.add('celebrate');
+    shout.hidden = false;
+    shout.textContent = 'Thalapathy!';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const screen = document.querySelector('.premiere');
+      screen.querySelectorAll('.confetti').forEach(piece => piece.remove());
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.background = ['#ffc942', '#ff6754', '#fffadc'][i % 3];
+        piece.style.animationDelay = Math.random() * .45 + 's';
+        piece.addEventListener('animationend', () => piece.remove());
+        screen.append(piece);
+      }
+    }
+    reset = setTimeout(() => {
+      stage.classList.remove('celebrate');
+      shout.hidden = true;
+    }, 2200);
+  });
+
+  const quiz = document.querySelector('dialog');
+  const questions = [
+    ['In Ghilli, which sport does Vijay’s character play?', ['Cricket', 'Kabaddi', 'Football'], 'Kabaddi'],
+    ['Which film has Vijay coaching a women’s football team?', ['Bigil', 'Ghilli', 'Kaththi'], 'Bigil'],
+    ['Who fights for water with Vijay’s character in Kaththi?', ['Film stars', 'Footballers', 'Farmers'], 'Farmers']
+  ];
+  const title = document.querySelector('#question');
+  const progress = document.querySelector('#progress');
+  const answers = document.querySelector('.answers');
+  const result = document.querySelector('.result');
+  const next = document.querySelector('.next');
+  let round, score;
+
+  function showQuestion() {
+    const [question, options, correct] = questions[round];
+    progress.textContent = 'Vijay quiz · ' + (round + 1) + ' of ' + questions.length;
+    title.textContent = question;
+    next.hidden = true;
+    result.textContent = '';
+    answers.replaceChildren();
+    for (const option of options) {
+      const choice = document.createElement('button');
+      choice.textContent = option;
+      choice.addEventListener('click', () => {
+        const right = option === correct;
+        if (right) score++;
+        for (const button of answers.children) {
+          button.disabled = true;
+          if (button.textContent === correct) button.classList.add('correct');
+        }
+        if (!right) choice.classList.add('wrong');
+        result.textContent = right ? 'Spot on!' : 'The answer is ' + correct + '.';
+        const last = round === questions.length - 1;
+        if (last) result.textContent += ' You scored ' + score + ' out of ' + questions.length + '!';
+        next.textContent = last ? 'Play again' : 'Next question';
+        next.hidden = false;
+        next.focus();
+      });
+      answers.append(choice);
+    }
+    title.focus();
+  }
+  document.querySelector('#play').addEventListener('click', () => {
+    round = score = 0;
+    quiz.showModal();
+    showQuestion();
+  });
+  next.addEventListener('click', () => {
+    round = (round + 1) % questions.length;
+    if (round === 0) score = 0;
+    showQuestion();
+  });
+  quiz.querySelector('.close').addEventListener('click', () => quiz.close());
+</script>
+</body>
+</html>

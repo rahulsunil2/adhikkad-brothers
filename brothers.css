@@ -1,0 +1,112 @@
+:root {
+    --ink: #132344;
+    --red: #db1748;
+    --blue: #144dcd;
+    --yellow: #ffcf32;
+    --paper: #fffbef;
+    --pitch: #148655;
+    --border: 2.5px solid var(--ink);
+    --display: Fredoka, 'Arial Rounded MT Bold', sans-serif;
+  }
+  * { box-sizing: border-box }
+  html { scroll-behavior: smooth }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 700 18px/1.55 Nunito, sans-serif;
+  }
+  h1, h2, h3, p { margin: 0 }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.04 }
+  a { color: inherit; text-decoration: none }
+  button {
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible { outline: 4px dashed var(--blue); outline-offset: 5px }
+  svg { display: block; overflow: visible; stroke-linejoin: round; stroke-linecap: round }
+  .wrap { width: min(86%, 1200px); margin-inline: auto }
+  .row, nav, .actions, .button, .card-label, .section-title, summary {
+    display: flex;
+    align-items: center;
+  }
+  .row, .card-label, summary { justify-content: space-between }
+  header { position: relative; z-index: 2 }
+  header .wrap { min-height: 100px; gap: 28px }
+  nav { gap: clamp(24px, 3.3vw, 56px); font: 600 18px var(--display) }
+  nav a { position: relative; padding: 8px 0 }
+  nav a:hover, footer a:hover { color: var(--blue) }
+  .button {
+    justify-content: center;
+    gap: 11px;
+    padding: 0 25px;
+    min-height: 58px;
+    background: var(--blue);
+    color: white;
+    border: var(--border);
+    border-radius: 100px;
+    box-shadow: 0 4px 0 var(--ink);
+    font: 600 19px var(--display);
+    transition: transform .16s, box-shadow .16s;
+  }
+  .button svg { width: 23px; height: 23px; flex-shrink: 0 }
+  .button:hover, .card:hover { transform: translateY(-4px); box-shadow: 0 8px 0 var(--ink) }
+  .button:active, .card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink) }
+  .surprise { min-height: 47px; background: var(--yellow); color: var(--ink); font-size: 17px; padding: 0 20px; gap: 9px; box-shadow: 0 3px 0 var(--ink) }
+  .menu { display: none }
+  footer { border-top: 2px dashed #d4cdbf; padding-block: 28px }
+  .back { display: flex; align-items: center; gap: 10px; font: 600 17px var(--display) }
+  .back svg { width: 18px; transform: rotate(180deg) }
+
+  .brand { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; font: 700 clamp(21px,2vw,28px)/.98 var(--display); letter-spacing: -.02em }
+  .brand svg { width: 62px; flex: none }
+  .brand span { color: var(--blue) }
+  nav a[aria-current]::after { content: ""; display: block; position: absolute; left: 0; right: 0; height: 6px; bottom: -3px; border-top: 4px solid var(--yellow); border-radius: 50%; transform: rotate(-3deg) }
+  .site-footer { margin-top: 24px }
+  footer a { display:flex; gap: 10px; align-items:center; font: 600 18px var(--display) }
+  footer svg { width:22px }
+  @media(max-width: 1060px) {
+    .wrap { width: 90% }
+    .brand { font-size: 21px; gap: 6px }
+    .brand svg { width: 50px }
+    header .wrap { min-height: 86px; gap: 16px }
+    nav { font-size: 17px; gap: 24px }
+    .surprise { font-size: 16px; padding: 0 16px }
+  }
+  @media(max-width: 860px) {
+    .menu { display: block; padding: 8px }
+    .menu svg { width: 24px }
+    header .wrap { gap: 12px; min-height: 78px }
+    .surprise { margin-left: auto }
+    nav {
+      display: none; position: absolute; right: 5%; top: 98%; padding: 14px 30px;
+      border: var(--border); border-radius: 20px; background: white; color: var(--ink);
+      box-shadow: 0 4px var(--ink); gap: 8px; align-items: start; font-size: 18px;
+    }
+    nav.open { display: flex; flex-direction: column }
+    nav a[aria-current]::after { bottom: -2px }
+    footer a { font-size: 16px }
+  }
+  @media(max-width: 575px) {
+    header .wrap { gap: 8px }
+    .brand { font-size: 19px }
+    .brand span { display: block }
+    .brand svg { width: 44px }
+    .surprise { min-height: 39px; font-size: 14px; padding: 0 12px; gap: 6px }
+    .surprise svg { width: 18px }
+    .menu { padding: 6px 0 6px 4px }
+  }
+  @media(max-width: 370px) {
+    .brand { font-size: 16px }
+    .brand svg { width: 37px }
+    .surprise { padding: 0 9px }
+  }
+  @media(prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    *, *::before, *::after { animation: none !important; transition: none !important }
+  }
